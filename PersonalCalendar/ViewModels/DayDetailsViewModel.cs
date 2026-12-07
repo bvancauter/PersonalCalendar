@@ -18,6 +18,7 @@ namespace PersonalCalendar.ViewModels {
 
         public ICommand EditEventCommand { get; }
         public ICommand EditTaskCommand { get; }
+        public ICommand ToggleTaskCommand { get; }
 
         public DayDetailsViewModel(DateOnly selectedDate) {
             SelectedDate = selectedDate;
@@ -32,6 +33,13 @@ namespace PersonalCalendar.ViewModels {
             EditTaskCommand = new RelayCommand(
                 item => EditTask(item as CalendarTask),
                 item => item is CalendarTask);
+
+            ToggleTaskCommand = new RelayCommand(
+                parameter => {
+                    if (parameter is CalendarTask task) {
+                        _taskService.Update(task);
+                    }
+                });
 
             LoadEvents();
             LoadTasks();

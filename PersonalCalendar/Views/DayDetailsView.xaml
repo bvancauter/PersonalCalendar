@@ -168,6 +168,8 @@
                                 <StackPanel Margin="0,0,0,12">
                                     <CheckBox Content="{Binding Title}"
                                               IsChecked="{Binding IsCompleted, Mode=TwoWay}"
+                                              Command="{Binding DataContext.ToggleTaskCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                                              CommandParameter="{Binding}"
                                               FontSize="14"
                                               FontWeight="SemiBold"
                                               Foreground="DarkSlateGray"/>
