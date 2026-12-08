@@ -18,6 +18,9 @@ namespace PersonalCalendar {
 
             Directory.CreateDirectory(
                 Path.GetDirectoryName(DatabasePath)!);
+            
+            using var db = CreateDbContext();
+            db.Database.EnsureCreated();
         }
 
         public static CalendarDbContext CreateDbContext() {
